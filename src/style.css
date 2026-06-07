@@ -1,0 +1,86 @@
+@layer antd;
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font-family: var(--sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* 頁面背景色（配合 useDark 的 .dark class） */
+body {
+  background-color: #f2f5f8;
+}
+
+.dark body {
+  background-color: #141a21;
+}
+
+/* Sub-menu 展開背景：Token darkSubMenuItemBg 被具名 CSS 覆蓋，直接蓋過 @layer antd */
+.ant-menu-dark.ant-menu-inline .ant-menu-sub.ant-menu-inline {
+  background-color: #1c252e;
+}
+
+/* Sidebar 內層容器改成 flex column，讓選單區域能用 flex-1 填滿剩餘高度 */
+.ant-layout-sider > .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Stats 卡片：富邦扁平風格 */
+.stat-card {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card:hover {
+  border-color: #0093C1 !important;
+  box-shadow: 0 2px 8px rgba(0, 147, 193, 0.12) !important;
+}
+
+/* 路由切換動畫 */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* Stats icon 圓塊 */
+.stat-icon-bg {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
