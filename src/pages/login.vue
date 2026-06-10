@@ -43,19 +43,14 @@ const rules = {
   ],
 }
 
-const { mutate: login, isPending } = useLoginMutation()
+const { mutateAsync: login, isPending } = useLoginMutation()
 
 const handleSubmit = () => {
-  formRef.value?.validate().then(() => {
-    login(
-      { username: form.username, password: form.password },
-      {
-        onError: () => {
-          captchaRef.value?.refresh()
-          form.captcha = ''
-        },
-      },
-    )
+  formRef.value?.validate().then(async () => {
+    await login({ username: form.username, password: form.password }).catch(() => {
+      captchaRef.value?.refresh()
+      form.captcha = ''
+    })
   }).catch(() => {
     // validation failed, do nothing
   })

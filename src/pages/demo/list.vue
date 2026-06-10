@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useQuery } from '@tanstack/vue-query'
 import { message } from 'ant-design-vue'
 import type { FormRecord, FormStatus, ListQuery, SearchParams } from '@/types/demo-list'
 import SearchForm from '@/components/demo/SearchForm.vue'
@@ -50,9 +49,13 @@ const searchParams = reactive<SearchParams>({})
 const pagination   = reactive({ page: 1, pageSize: 10 })
 const query        = computed<ListQuery>(() => ({ ...searchParams, ...pagination }))
 
-const { data, isPending } = useQuery({
-  queryKey: computed(() => ['demo-list', query.value]),
-  queryFn:  () => mockFetch(query.value),
+const data      = ref<{ list: FormRecord[]; total: number } | undefined>(undefined)
+const isPending = ref(false)
+
+watchEffect(async () => {
+  const q = query.value
+  isPending.value = true
+  data.value = await mockFetch(q).finally(() => { isPending.value = false })
 })
 
 // ── 搜尋 / 分頁事件 ────────────────────────────────────────
